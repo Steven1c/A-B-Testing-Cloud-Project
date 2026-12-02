@@ -6,7 +6,7 @@ Sistem ini dirancang sebagai platform survei daring berbasis komputasi awan yang
 
 ![Platform Survei & Uji A/B Cloud Architecture](./architecture-diagram.png)
 
-*Gambar 1: Diagram Arsitektur Cloud-Native Platform Survei & Uji A/B berbasis PaaS (Render / Streamlit Cloud) dan Managed Database PostgreSQL (Supabase). [Buka Versi Interaktif Standalone (HTML)](./architecture-diagram.html)*
+*Gambar 1: Diagram Arsitektur Cloud-Native Platform Survei & Uji A/B berbasis PaaS (Posit / Streamlit Cloud) dan Managed Database PostgreSQL (Supabase). [Buka Versi Interaktif Standalone (HTML)](./architecture-diagram.html)*
 
 ---
 
@@ -15,7 +15,7 @@ Sistem ini dirancang sebagai platform survei daring berbasis komputasi awan yang
 | Layer / Komponen | Teknologi & Platform | Service Model | Fungsi Utama dalam Sistem | Protokol & Jaringan |
 | :--- | :--- | :--- | :--- | :--- |
 | **Client Layer** | Web Browser (Responden & Dosen) | Client-side Client | Mengisi formulir survei A/B dan mengakses panel hasil analisis | HTTPS / TLS (Port 443) |
-| **PaaS Web App** | Streamlit (Python Runtime) | PaaS (Render / Streamlit Cloud) | Hosting antarmuka survei, pengacakan varian A/B (50:50), dan proteksi password admin | HTTP / WebSockets (Port 8000 / 443) |
+| **PaaS Web App** | Streamlit (Python Runtime) | PaaS (Posit / Streamlit Cloud) | Hosting antarmuka survei, pengacakan varian A/B (50:50), dan proteksi password admin | HTTP / WebSockets (Port 8000 / 443) |
 | **In-Memory Analytics** | SciPy & NumPy | In-Process Engine (`stats_engine.py`) | Komputasi uji non-parametrik Mann-Whitney U, effect size rank-biserial, dan bootstrap CI Hodges-Lehmann | In-memory function call (`< 200 ms`) |
 | **Managed Database** | PostgreSQL Server | Managed Database / DBaaS (Supabase) | Penyimpanan relasional tabel `survey_responses` dengan proteksi Row Level Security (RLS) | PostgreSQL SSL (Port 5432) |
 | **Backup & Recovery** | Supabase Automated Backup | Managed Cloud Storage | Snapshot harian otomatis untuk menjamin integritas data survei | Internal Cloud Sync |
@@ -27,7 +27,7 @@ Sistem ini dirancang sebagai platform survei daring berbasis komputasi awan yang
 
 Proyek ini memilih model layanan **Platform as a Service (PaaS)** yang dipadukan dengan **Managed Relational Database**:
 
-* **PaaS untuk Web Application (Render / Streamlit Cloud):**
+* **PaaS untuk Web Application (Posit / Streamlit Cloud):**
   Mengeliminasi kompleksitas manajemen sistem operasi, patch keamanan kernel, konfigurasi web server (seperti Nginx reverse proxy), dan routing port manual. Kode Python di-deploy langsung dari repositori Git.
 * **Managed Database (Supabase PostgreSQL):**
   Menyediakan database PostgreSQL production-ready dengan koneksi terenkripsi (SSL), antarmuka web table editor, dan fitur *automated backup* tanpa perlu instalasi dan pemeliharaan server database mandiri.
